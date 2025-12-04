@@ -1,0 +1,359 @@
+/* RESET Y CONFIGURACIÓN BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Estilo base que elimina márgenes y padding por defecto,
+establece el modelo de caja border-box para mejor control de dimensiones
+   y define una familia de fuentes moderna y legible */
+
+/* FONDO Y DISPOSICIÓN PRINCIPAL */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #2a9d20 0%, #31afd6 100%);
+    padding: 20px;
+}
+
+/* Crea un fondo con gradiente atractivo y centra el contenido
+   con flexbox, permitiendo scroll si es necesario */
+
+/* CONTENEDOR PRINCIPAL */
+.container {
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.15),
+        0 8px 25px rgba(102, 126, 234, 0.1);
+    padding: 30px;
+    position: relative;
+    overflow: visible;
+}
+
+/* Diseño de tarjeta moderna con bordes redondeados,
+   sombras múltiples para profundidad y ancho máximo responsivo */
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+}
+
+/* Banda decorativa superior con gradiente que añade
+   un toque de color y profesionalismo */
+
+/* TIPOGRAFÍA Y TEXTOS */
+h1 {
+    text-align: center;
+    color: #2d3748;
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.subtitle {
+    text-align: center;
+    color: #718096;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Jerarquía clara de títulos con colores que contrastan
+   adecuadamente y pesos de fuente diferenciados */
+
+/* SECCIÓN DE REQUISITOS */
+.requisitos {
+    background: linear-gradient(145deg, #f7fafc, #ffffff);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #e2e8f0;
+}
+
+/* Fondo con gradiente sutil y bordes redondeados
+   que crea una sección visualmente separada */
+
+.requisitos-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+
+.requisito {
+    display: flex;
+    align-items: center;
+    padding: 8px 10px;
+    background: white;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    font-size: 0.85rem;
+}
+
+/* Diseño de lista en grid con elementos individuales
+   que tienen fondo blanco y bordes sutiles */
+
+.check-icon {
+    margin-right: 8px;
+    color: #48bb78;
+    font-weight: bold;
+}
+
+/* Iconos de verificación en verde que refuerzan
+   visualmente el concepto de "cumplido" */
+
+/* COMPONENTE DESPLEGABLE */
+.dropdown-section {
+    background: linear-gradient(145deg, #f7fafc, #ffffff);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 15px;
+}
+
+/* Contenedor del desplegable con mismo estilo
+   que la sección de requisitos para consistencia */
+
+.dropdown-container {
+    position: relative;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+/* Contenedor posicionado relativamente para permitir
+   el posicionamiento absoluto de la lista desplegable */
+
+.dropdown-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 15px;
+    color: #4a5568;
+    position: relative;
+    z-index: 20;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Cabecera del desplegable con diseño de botón moderno,
+   transiciones suaves y cursor pointer para indicar interactividad */
+
+.dropdown-header:hover {
+    border-color: #667eea;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+}
+
+/* Efectos hover que mejoran la experiencia de usuario
+   con cambio de color y elevación sutil */
+
+.dropdown-header.open {
+    border-color: #667eea;
+    background: white;
+    box-shadow: 
+        0 0 0 3px rgba(102, 126, 234, 0.1),
+        0 4px 12px rgba(102, 126, 234, 0.15);
+}
+
+/* Estado abierto con borde coloreado y sombra exterior
+   que crea un efecto de "foco" o "seleccionado" */
+
+.dropdown-arrow {
+    transition: all 0.3s ease;
+    color: #a0aec0;
+    font-size: 14px;
+}
+
+.dropdown-arrow.open {
+    transform: rotate(180deg);
+    color: #667eea;
+}
+
+/* Flecha animada que rota 180 grados cuando el desplegable está abierto,
+   cambiando también de color para mayor visibilidad */
+
+.dropdown-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.15),
+        0 5px 20px rgba(102, 126, 234, 0.1);
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    opacity: 0;
+    z-index: 30;
+    transform: translateY(-5px);
+}
+
+/* Lista desplegable posicionada absolutamente debajo de la cabecera
+   con animaciones de altura, opacidad y posición para un efecto suave */
+
+.dropdown-list.open {
+    max-height: 1000px;
+    opacity: 1;
+    margin-top: 8px;
+    transform: translateY(0);
+    overflow-y: auto;
+}
+
+/* Estado abierto donde la lista se expande y se hace completamente visible
+   con transición animada */
+
+.dropdown-item {
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-bottom: 1px solid #f7fafc;
+    background: white;
+    font-size: 14px;
+    color: #4a5568;
+    font-weight: 500;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Elementos individuales de la lista con diseño claro
+   y separadores sutiles entre ellos */
+
+.dropdown-item:hover {
+    background: #667eea;
+    color: white;
+    transform: translateX(5px);
+}
+
+/* Efecto hover que cambia completamente el color de fondo
+   y desplaza ligeramente el elemento para feedback visual */
+
+.dropdown-item.selected {
+    background: #f0f4ff;
+    color: #667eea;
+    font-weight: 600;
+    padding-left: 40px;
+}
+
+.dropdown-item.selected::before {
+    content: '\F26E';
+    font-family: "bootstrap-icons";
+    position: absolute;
+    left: 20px;
+    color: #667eea;
+    font-weight: bold;
+}
+
+/* Estado seleccionado con fondo azul claro, texto azul
+   y un icono de check que indica la selección */
+
+/* BOTÓN DE REINICIO */
+.btn-reiniciar {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Botón llamativo con gradiente que combina con el tema general,
+   sombra y alineación centrada de icono y texto */
+
+.btn-reiniciar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+/* Efecto hover que eleva el botón y aumenta la sombra
+   para crear sensación de interactividad */
+
+/* PANEL DE ESTADO */
+.status-container {
+    background: linear-gradient(145deg, #f7fafc, #ffffff);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.status {
+    padding: 12px;
+    background: white;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 13px;
+    color: #4a5568;
+    transition: all 0.3s ease;
+    border: 1px solid #e2e8f0;
+    position: relative;
+}
+
+.status::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: #667eea;
+}
+
+/* Panel de estado con banda lateral coloreada que sirve
+   como indicador visual del estado del sistema */
+
+.status.updated {
+    background: #f0fff4;
+    color: #2d7a5c;
+    border-color: #9ae6b4;
+}
+
+.status.updated::before {
+    background: #48bb78;
+}
+
+/* Estado de actualización con colores verdes que indican
+   éxito o acción completada */
+
+/* DISEÑO RESPONSIVE */
+@media (max-width: 480px) {
+    .container {
+        padding: 25px 20px;
+        max-width: 450px;
+    }
+    
+    h1 {
+        font-size: 1.4rem;
+    }
+}
+
+/* Ajustes para dispositivos móviles que optimizan
+   el espaciado y tamaños de texto en pantallas pequeñas */
